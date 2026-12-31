@@ -8,7 +8,7 @@
     --papel: #f7f3df;
     --tinta: #21301c;
     --primaria: #2e6b34;
-    --secundaria: #b3541e;
+    --secundaria: #a84a18; /* contraste 5,15 sobre o papel (axe A84) */
     --destaque: #c98a12;
     --alerta: #a32638;
     --cartao: #ffffff;
@@ -303,3 +303,22 @@
 
 /* Variante jogo: quadro arredondado e respiro largo. */
 .quadro-jogo { width: 100%; max-width: 20rem; border: 3px dashed var(--secundaria); border-radius: var(--raio); background: var(--cartao); }
+
+/* Link de pular para o conteudo: invisivel ate receber foco. */
+.skip-link {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-link:focus {
+  width: auto;
+  height: auto;
+  clip-path: none;
+  background: var(--cartao, #ffffff);
+  color: var(--tinta, #111111);
+  padding: var(--espaco-1, 0.5rem);
+  z-index: 10;
+}
