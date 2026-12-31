@@ -1,0 +1,55 @@
+{
+  "background_color": "#f7f3df",
+  "description": "Jogo de inspeção de quintais e interiores em que chuva e calor mudam o risco dia a dia: eliminar, tampar, limpar e avisar são as decisões, cada foco tem explicação e o placar fecha por semana. Caso fonte: alerta do Ministério da Saúde de 17/12/2026 para risco de aumento de dengue e chikungunya com o El Niño.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icons/icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icons/icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icons/maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "pt-BR",
+  "name": "Quintal Sem Criadouro",
+  "orientation": "portrait",
+  "scope": "./",
+  "screenshots": [
+    {
+      "form_factor": "wide",
+      "label": "Tela principal no computador",
+      "sizes": "1440x900",
+      "src": "screenshots/resultado-desktop.png",
+      "type": "image/png"
+    },
+    {
+      "form_factor": "narrow",
+      "label": "Tela principal no celular",
+      "sizes": "390x844",
+      "src": "screenshots/resultado-mobile.png",
+      "type": "image/png"
+    }
+  ],
+  "short_name": "Quintal Sem Criadouro",
+  "shortcuts": [
+    {
+      "name": "Conferir meu caso",
+      "short_name": "Conferir",
+      "url": "./#conferir"
+    }
+  ],
+  "start_url": "./",
+  "theme_color": "#2e6b34"
+}

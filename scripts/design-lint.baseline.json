@@ -1,0 +1,30 @@
+{
+  "criterio": "A160 design-lint ratchet",
+  "nota": "Valores crus existentes na adocao. Falha se aumentar ou surgir valor novo fora desta baseline. Baixar a baseline ao migrar para token: node scripts/design-lint.mjs --update-baseline",
+  "total": 36,
+  "entradas": {
+    "elevacao-a11y.css|cor|#111827": 1,
+    "elevacao-a11y.css|cor|#fff": 1,
+    "elevacao-a11y.css|espaco|-9999px": 1,
+    "elevacao-a11y.css|espaco|1rem": 1,
+    "elevacao-a11y.css|espaco|6rem": 1,
+    "index.html|cor|#2e6b34": 1,
+    "src/styles.css|espaco|1.5em": 1,
+    "src/styles.css|espaco|18px": 1,
+    "src/styles.css|espaco|20rem": 1,
+    "src/styles.css|espaco|22ch": 1,
+    "src/styles.css|espaco|22px": 1,
+    "src/styles.css|espaco|44px": 4,
+    "src/styles.css|espaco|62ch": 1,
+    "src/styles.css|espaco|640px": 1,
+    "src/styles.css|espaco|64px": 1,
+    "src/styles.css|espaco|6px": 1,
+    "src/styles.css|espaco|8px": 2,
+    "src/styles.css|tipografia|font-family:\"liberation sans\"": 2,
+    "src/styles.css|tipografia|font-size:0.92rem": 1,
+    "src/styles.css|tipografia|font-weight:400": 1,
+    "src/styles.css|tipografia|font-weight:700": 9,
+    "src/styles.css|tipografia|letter-spacing:0.04em": 1,
+    "src/styles.css|tipografia|letter-spacing:0.06em": 1
+  }
+}

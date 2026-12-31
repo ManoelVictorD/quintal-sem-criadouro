@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quintal Sem Criadouro - Jogo de inspeção: ache o criadouro antes da chuva virar mosquito</title>
+<meta name="description" content="Jogo de inspeção de quintais e interiores em que chuva e calor mudam o risco dia a dia: eliminar, tampar, limpar e avisar são as decisões, cada foco tem explicação é o placar fecha por semana. Caso fonte: alerta do Ministério da Saúde de 17/12/2026 para risco de aumento de dengue e chikungunya com o El Niño.">
+<meta name="theme-color" content="#2e6b34">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<script src="./frame-buster.js"></script>
+<script src="./observabilidade-ui.js"></script>
+<link rel="preload" href="./src/fonts/liberation-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./src/fonts/liberation-sans-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./src/styles.css">
+<link rel="stylesheet" href="./elevacao-a11y.css">
+<meta property="og:title" content="Quintal Sem Criadouro">
+<meta property="og:description" content="Jogo de inspeção de quintais e interiores em que chuva e calor mudam o risco dia a dia: eliminar, tampar, limpar e avisar são as decisões, cada foco tem explicação é o placar fecha por semana. Caso fonte: alerta do Ministério da Saúde de 17/12/2026 para risco de aumento de dengue e chikungunya com o El Niño.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Quintal Sem Criadouro", "url": "https://manoelvictord.github.io/quintal-sem-criadouro/", "description": "Jogo de inspeção de quintais e interiores em que chuva e calor mudam o risco dia a dia: eliminar, tampar, limpar e avisar são as decisões, cada foco tem explicação é o placar fecha por semana. Caso fonte: alerta do Ministério da Saúde de 17/12/2026 para risco de aumento de dengue e chikungunya com o El Niño.", "inLanguage": "pt-BR", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#conteúdo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-grade">
+    <p><span class="selo-topo">Quintal Sem Criadouro · Jogos · conferido em 31/12/2026</span></p>
+    <h1>Jogo de inspeção: ache o criadouro antes da chuva virar mosquito<span>O criadouro é um pratinho, uma calha é uma caixa destampada que ninguém enxerga como risco.</span></h1>
+    <p class="topo-sub">O Ministério da Saúde publicou em 17/12/2026 nota recomendando intensificar prevenção e revisar planos de contingência; a projeção InfoDengue-Mosqlimate estima cerca de 866 mil casos prováveis na temporada 2026/2027, sem incluir o efeito do El Niño muito forte (Ministério da Saúde, Nota Informativa nº 15/2026; Fiocruz/InfoDengue, 06/11/2026).</p>
+    <nav class="topo-nav" aria-label="Navegação principal">
+      <a href="#conferir">Conferir meu caso</a>
+      <a href="#extra">Explorar</a>
+      <a href="#salvos">Conferências salvas</a>
+      <a href="#fontes">Fontes e datas</a>
+    </nav>
+  </div>
+    <canvas class="quadro-jogo" width="320" height="120" role="img" aria-label="Quadro do jogo de inspeção do quintal"></canvas>
+</header>
+
+<main id="conteúdo" class="coluna">
+  <section id="conferir" class="secao" aria-labelledby="título-conferir">
+    <h2 id="título-conferir">Conte o caso</h2>
+    <p>Tudo roda neste aparelho: sem cadastro, sem enviar dado para servidor e nunca pede senha, CPF ou cartao. Ferramenta educativa, sem vínculo com órgão público ou empresa citada.</p>
+    <form id="formulario">
+      <div class="grade-campos">
+        <div class="campo">
+          <label for="campo-cenário">Cenário da semana</label>
+          <select id="campo-cenário" name="cenário" required>
+            <option value="">Escolha uma opção</option>
+            <option value="quintal">Quintal de casa</option>
+            <option value="escola">Pátio da escola</option>
+            <option value="condominio">Área comum do condomínio</option>
+            <option value="obra">Terreno e obra ao lado</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="campo-chuva">Chuva prevista na semana</label>
+          <select id="campo-chuva" name="chuva" required>
+            <option value="">Escolha uma opção</option>
+            <option value="sem">Sem chuva</option>
+            <option value="fraca">Chuva fraca em 2 dias</option>
+            <option value="forte">Chuva forte em 4 dias</option>
+            <option value="temporal">Temporal com acúmulo</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="campo-calor">Calor da semana</label>
+          <select id="campo-calor" name="calor" required>
+            <option value="">Escolha uma opção</option>
+            <option value="ameno">Ameno, até 26 °C</option>
+            <option value="quente">Quente, 27 °C a 32 °C</option>
+            <option value="extremo">Extremo, acima de 32 °C</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="campo-focos">Focos com água parada que você já viu</label>
+          <input id="campo-focos" name="focos" type="number" min="0" step="any" inputmode="decimal" required>
+        </div>
+        <div class="campo">
+          <label for="campo-caixa">Caixa de água e reservatórios</label>
+          <select id="campo-caixa" name="caixa" required>
+            <option value="">Escolha uma opção</option>
+            <option value="tampados">Tampados e vedados</option>
+            <option value="abertos">Algum aberto ou sem tela</option>
+            <option value="nao-sei">Não conferi</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="campo-equipe">Quem inspeciona com você?</label>
+          <select id="campo-equipe" name="equipe" required>
+            <option value="">Escolha uma opção</option>
+            <option value="sozinho">Só eu</option>
+            <option value="família">Família junto</option>
+            <option value="turma">Turma ou equipe</option>
+            <option value="agente">Agente comunitário</option>
+          </select>
+        </div>
+      </div>
+      <div class="ações">
+        <button class="botao botao-primario" type="submit">Ver o resultado</button>
+        <button class="botao" type="button" id="botao-exemplo">Preencher com exemplo</button>
+      </div>
+    </form>
+    <p id="aviso" class="aviso" role="status" aria-live="polite"></p>
+    <div id="resultado" aria-live="polite"><p class="vazio">Nenhuma conferência ainda. Conte o caso acima ou toque no exemplo para ver o veredito com fonte e data.</p></div>
+  </section>
+
+  <section id="extra" class="secao" aria-labelledby="título-extra">
+    <h2 id="título-extra">Explorar</h2>
+    <div id="extra-conteúdo"></div>
+  </section>
+
+  <section id="salvos" class="secao" aria-labelledby="título-salvos">
+    <h2 id="título-salvos">Conferências salvas neste aparelho</h2>
+    <div id="lista-salvos"><p class="vazio">Nada salvo ainda. Faça uma conferência e salve aqui para comparar depois, só neste aparelho.</p></div>
+    <div class="ações">
+      <button class="botao" type="button" id="botao-exportar">Exportar salvos em JSON</button>
+      <label class="botao" for="arquivo-importar">Importar JSON</label>
+      <input id="arquivo-importar" type="file" accept="application/json" hidden>
+    </div>
+  </section>
+
+  <section id="fontes" class="secao" aria-labelledby="título-fontes">
+    <h2 id="título-fontes">Fontes, datas e validade</h2>
+    <p>Regras conferidas em 31/12/2026 e válidas até 31/03/2027. Depois dessa data, o teste de frescor reprova até as fontes serem reconferidas. Número que a fonte não pública aparece como não publicado, nunca como zero inventado.</p>
+    <ul>
+        <li><strong>alerta:</strong> Ministério da Saúde, Nota Informativa nº 15/2026, publicada em 17/12/2026: intensificar prevenção e revisar planos de contingência diante do risco de aumento de dengue e chikungunya com o El Niño (conferido em 2026-12-17).</li>
+        <li><strong>projecao:</strong> Fiocruz/InfoDengue-Mosqlimate, apresentado em 06/11/2026: cerca de 866 mil casos prováveis de dengue na temporada 2026/2027, intervalo de 569 mil a 1,6 milhão, pico em abril/2027, sem o efeito do El Niño muito forte (conferido em 2026-11-06).</li>
+        <li><strong>ciclo:</strong> Ministério da Saúde, orientação de prevenção da dengue: o Aedes aegypti se reproduz em água parada limpa ou pouco suja é o ciclo de ovo a mosquito adulto pode fechar em cerca de uma semana em tempo quente, por isso a inspeção semanal quebra o ciclo (conferido em 2026-12-17).</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p>Quintal Sem Criadouro é um projeto aberto de Manoel Victor Duarte. Código, testes e metodologia em https://github.com/ManoelVictorD/quintal-sem-criadouro. Ferramenta educativa: a decisão final e sempre de quem responde pelo caso, com a fonte oficial conferida.</p>
+</footer>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

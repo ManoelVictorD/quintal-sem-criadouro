@@ -1,0 +1,305 @@
+/* styles.css - identidade do Quintal Sem Criadouro: caderno de campo de agente de endemias, verde mata, terracota de telha e grade de inspeção desenhada à mão.
+   Tokens primeiro (design-lint A160): valor cru só em definicao de
+   token; o resto consome var(). Sem paleta de consultoria. */
+@layer tokens, base, componentes, utilidades;
+
+@layer tokens {
+  :root {
+    --papel: #f7f3df;
+    --tinta: #21301c;
+    --primaria: #2e6b34;
+    --secundaria: #b3541e;
+    --destaque: #c98a12;
+    --alerta: #a32638;
+    --cartao: #ffffff;
+    --linha: #d8d2c4;
+    --suave: #5b5648;
+    --raio: 24px;
+    --raio-menor: 16px;
+    --espaco-1: 0.5rem;
+    --espaco-2: 1rem;
+    --espaco-3: 1.5rem;
+    --espaco-4: 2.5rem;
+    --largura: 80rem;
+    --fonte: "Liberation Sans", "Reserva", "Reserva Noto", system-ui, sans-serif;
+    --fonte-display: Georgia, "Times New Roman", serif;
+    --fonte-mono: "Courier New", monospace;
+    --texto: 1rem;
+    --texto-grande: 1.25rem;
+    --titulo: clamp(2rem, 6vw, 3.6rem);
+    --subtitulo: clamp(1.4rem, 3vw, 2rem);
+    --altura-linha: 1.55;
+    --sombra: 0 10px 30px rgba(0, 0, 0, 0.14);
+  }
+}
+
+@font-face {
+  font-family: "Liberation Sans";
+  src: url("./fonts/liberation-sans-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: optional;
+}
+
+@font-face {
+  font-family: "Liberation Sans";
+  src: url("./fonts/liberation-sans-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: optional;
+}
+
+
+@font-face {
+  font-family: "Reserva"; /* design-lint-allow: face de reserva métrica da fonte embutida */
+  src: local("Arial"), local("Liberation Sans"), local("Arimo");
+  font-weight: 400; /* design-lint-allow: descriptor da face de reserva */
+  ascent-override: 90.5%;
+  descent-override: 21.2%;
+  line-gap-override: 3.3%;
+}
+@font-face {
+  font-family: "Reserva"; /* design-lint-allow: face de reserva métrica da fonte embutida */
+  src: local("Arial Bold"), local("Liberation Sans Bold"), local("Arimo Bold");
+  font-weight: 700; /* design-lint-allow: descriptor da face de reserva */
+  ascent-override: 90.5%;
+  descent-override: 21.2%;
+  line-gap-override: 3.3%;
+}
+@font-face {
+  font-family: "Reserva Noto"; /* design-lint-allow: face de reserva métrica da fonte embutida */
+  src: local("Noto Sans");
+  font-weight: 400; /* design-lint-allow: descriptor da face de reserva */
+  size-adjust: 94.32%;
+  ascent-override: 90.5%;
+  descent-override: 21.2%;
+  line-gap-override: 3.3%;
+}
+@font-face {
+  font-family: "Reserva Noto"; /* design-lint-allow: face de reserva métrica da fonte embutida */
+  src: local("Noto Sans Bold");
+  font-weight: 700; /* design-lint-allow: descriptor da face de reserva */
+  size-adjust: 95.23%;
+  ascent-override: 90.5%;
+  descent-override: 21.2%;
+  line-gap-override: 3.3%;
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--papel);
+    color: var(--tinta);
+    font-family: var(--fonte);
+    font-size: var(--texto);
+    line-height: var(--altura-linha);
+  }
+  h1, h2, h3 { font-family: var(--fonte-display); line-height: 1.12; }
+  a { color: var(--primaria); }
+  img { max-width: 100%; }
+}
+
+@layer componentes {
+  .topo {
+    background: var(--primaria);
+    color: var(--cartao);
+    padding: var(--espaco-4) var(--espaco-2);
+    border-bottom: 6px solid var(--destaque);
+  }
+  .topo-grade {
+    max-width: var(--largura);
+    margin: 0 auto;
+    display: grid;
+    gap: var(--espaco-3);
+  }
+  .selo-topo {
+    display: inline-block;
+    border: 2px dashed var(--cartao);
+    border-radius: var(--raio-menor);
+    padding: var(--espaco-1) var(--espaco-2);
+    font-family: var(--fonte-mono);
+    letter-spacing: 0.04em;
+    transform: rotate(-1deg);
+    background: var(--secundaria);
+  }
+  .topo h1 { font-size: var(--titulo); margin: 0; max-width: 22ch; }
+  .topo h1 span { display: block; color: var(--papel); font-size: var(--subtitulo); margin-top: var(--espaco-1); }
+  .topo-sub { font-size: var(--texto-grande); max-width: 62ch; margin: 0; }
+  .topo-nav { display: flex; flex-wrap: wrap; gap: var(--espaco-1); }
+  .topo-nav a {
+    color: var(--cartao);
+    border: 1px solid var(--cartao);
+    border-radius: var(--raio-menor);
+    padding: var(--espaco-1) var(--espaco-2);
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .coluna {
+    max-width: var(--largura);
+    margin: 0 auto;
+    padding: var(--espaco-3) var(--espaco-2) var(--espaco-4);
+    display: grid;
+    gap: var(--espaco-4);
+  }
+  .secao {
+    background: var(--cartao);
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    padding: var(--espaco-3);
+    box-shadow: var(--sombra);
+  }
+  .secao h2 { font-size: var(--subtitulo); margin-top: 0; color: var(--primaria); }
+  .grade-campos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--espaco-2);
+  }
+  .campo { display: grid; gap: var(--espaco-1); align-content: start; }
+  .campo label { font-weight: 700; }
+  .campo select, .campo input {
+    width: 100%;
+    min-height: 44px;
+    padding: var(--espaco-1);
+    border: 2px solid var(--linha);
+    border-radius: var(--raio-menor);
+    font: inherit;
+    background: var(--cartao);
+    color: var(--tinta);
+  }
+  .acoes { display: flex; flex-wrap: wrap; gap: var(--espaco-1); margin-top: var(--espaco-2); }
+  .botao {
+    min-height: 44px;
+    padding: var(--espaco-1) var(--espaco-2);
+    border-radius: var(--raio-menor);
+    border: 2px solid var(--primaria);
+    background: var(--cartao);
+    color: var(--primaria);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .botao-primario { background: var(--primaria); color: var(--cartao); }
+  .botao-perigo { border-color: var(--alerta); color: var(--alerta); }
+  .veredito-cartao {
+    border: 3px solid var(--primaria);
+    border-radius: var(--raio);
+    padding: var(--espaco-3);
+    background: var(--papel);
+    margin-bottom: var(--espaco-2);
+  }
+  .veredito-selo {
+    font-family: var(--fonte-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--secundaria);
+    margin: 0;
+  }
+  .veredito-titulo { font-size: var(--subtitulo); margin: var(--espaco-1) 0; color: var(--primaria); overflow-wrap: anywhere; }
+  .medidor {
+    height: 18px;
+    border: 2px solid var(--tinta);
+    border-radius: var(--raio-menor);
+    overflow: hidden;
+    background: var(--cartao);
+  }
+  .medidor-barra { display: block; height: 100%; background: var(--destaque); }
+  .medidor-rotulo, .contadores { font-family: var(--fonte-mono); }
+  .sinais { list-style: none; padding: 0; display: grid; gap: var(--espaco-2); }
+  .sinal {
+    border-left: 8px solid var(--destaque);
+    background: var(--papel);
+    border-radius: var(--raio-menor);
+    padding: var(--espaco-2);
+  }
+  .sinal-grave { border-left-color: var(--alerta); }
+  .sinal-ok { border-left-color: var(--secundaria); }
+  .sinal-nivel {
+    font-family: var(--fonte-mono);
+    text-transform: uppercase;
+    margin: 0;
+    color: var(--suave);
+  }
+  .sinal-titulo { margin: var(--espaco-1) 0; }
+  .sinal-fonte { color: var(--suave); font-size: 0.92rem; overflow-wrap: anywhere; }
+  .bloco { margin-top: var(--espaco-3); }
+  .subtitulo { color: var(--primaria); }
+  .texto-pronto {
+    background: var(--papel);
+    border: 1px dashed var(--secundaria);
+    border-radius: var(--raio-menor);
+    padding: var(--espaco-2);
+    overflow-wrap: anywhere;
+  }
+  .erros {
+    border: 3px solid var(--alerta);
+    border-radius: var(--raio);
+    padding: var(--espaco-2);
+    background: var(--cartao);
+  }
+  .lista-salvos { list-style: none; padding: 0; display: grid; gap: var(--espaco-1); }
+  .salvo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-1);
+    align-items: center;
+    border: 1px solid var(--linha);
+    border-radius: var(--raio-menor);
+    padding: var(--espaco-1) var(--espaco-2);
+  }
+  .salvo-rotulo { font-weight: 700; margin: 0; flex: 1 1 200px; }
+  .aviso { min-height: 1.5em; font-weight: 700; color: var(--secundaria); }
+  .rodape {
+    border-top: 1px solid var(--linha);
+    padding: var(--espaco-3) var(--espaco-2);
+    color: var(--suave);
+    max-width: var(--largura);
+    margin: 0 auto;
+    overflow-wrap: anywhere;
+  }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--espaco-2); }
+  .kpi { border: 2px solid var(--linha); border-top: 8px solid var(--primaria); border-radius: var(--raio-menor); padding: var(--espaco-2); background: var(--cartao); }
+  .kpi-valor { font-family: var(--fonte-display); font-size: var(--subtitulo); margin: 0; color: var(--primaria); overflow-wrap: anywhere; }
+  .kpi-rotulo { font-weight: 700; margin: var(--espaco-1) 0; }
+  .kpi-contexto { color: var(--suave); margin: 0; }
+  .abas { display: flex; flex-wrap: wrap; gap: var(--espaco-1); margin-bottom: var(--espaco-2); }
+  .aba[aria-selected="true"] { background: var(--primaria); color: var(--cartao); }
+  .filtros { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--espaco-2); margin-bottom: var(--espaco-2); }
+  .grafico { display: grid; gap: var(--espaco-1); }
+  .barra-linha { display: grid; grid-template-columns: minmax(120px, 220px) 1fr minmax(70px, auto); gap: var(--espaco-1); align-items: center; }
+  .barra-trilho { height: 22px; background: var(--papel); border: 1px solid var(--linha); border-radius: var(--raio-menor); overflow: hidden; }
+  .barra-valor { display: block; height: 100%; background: var(--secundaria); }
+  .barra-rotulo, .barra-numero { overflow-wrap: anywhere; }
+  .tabela-rolagem { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; min-width: 640px; }
+  th, td { border-bottom: 1px solid var(--linha); padding: var(--espaco-1); text-align: left; vertical-align: top; }
+  th button { font: inherit; font-weight: 700; background: none; border: none; color: var(--primaria); cursor: pointer; padding: 0; min-height: 44px; }
+  .detalhe { border: 2px dashed var(--secundaria); border-radius: var(--raio-menor); padding: var(--espaco-2); background: var(--papel); }
+  .mapa-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: var(--espaco-1); }
+  .uf { border: 2px solid var(--linha); border-radius: var(--raio-menor); padding: var(--espaco-1); text-align: center; background: var(--cartao); cursor: pointer; font: inherit; min-height: 44px; }
+  .uf-destaque { border-color: var(--primaria); background: var(--papel); font-weight: 700; }
+  .jogo-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--espaco-1); }
+  .foco { border: 2px solid var(--linha); border-radius: var(--raio-menor); padding: var(--espaco-2); background: var(--cartao); cursor: pointer; font: inherit; text-align: left; min-height: 64px; }
+  .foco-eliminado { border-color: var(--secundaria); background: var(--papel); text-decoration: line-through; }
+  @media (max-width: 640px) {
+    .barra-linha { grid-template-columns: 1fr; }
+    .secao { padding: var(--espaco-2); }
+    .topo { padding: var(--espaco-3) var(--espaco-2); }
+  }
+  @media print {
+    .topo-nav, .acoes, .acoes-resultado, #conferir, #salvos { display: none; }
+    body { background: var(--cartao); }
+  }
+}
+
+@media (forced-colors: active) {
+  body { background: Canvas; color: CanvasText; }
+  a { color: LinkText; text-decoration: underline; }
+  button, [role="button"] { background: ButtonFace; color: ButtonText; border: 1px solid ButtonText; box-shadow: none; }
+  button:disabled, [aria-disabled="true"] { color: GrayText; border-color: GrayText; }
+  input, select, textarea { background: Field; color: FieldText; border: 1px solid ButtonText; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  ::selection { background: Highlight; color: HighlightText; }
+}
+
+/* Variante jogo: quadro arredondado e respiro largo. */
+.quadro-jogo { width: 100%; max-width: 20rem; border: 3px dashed var(--secundaria); border-radius: var(--raio); background: var(--cartao); }
