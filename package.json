@@ -2,7 +2,7 @@
   "description": "Jogo de inspeção de quintais e interiores em que chuva e calor mudam o risco dia a dia: eliminar, tampar, limpar e avisar são as decisões, cada foco tem explicação é o placar fecha por semana. Caso fonte: alerta do Ministério da Saúde de 17/12/2026 para risco de aumento de dengue e chikungunya com o El Niño.",
   "devDependencies": {
     "@stryker-mutator/core": "^10.1.1",
-    "@stryker-mutator/vitest-runner": "^10.1.1",
+    "@stryker-mutator/vitest-runner": "^10.2.0",
     "@vitest/coverage-v8": "^5.1.2",
     "axe-core": "^4.14.1",
     "jsdom": "^31.3.0",
