@@ -8,7 +8,7 @@ import { lerParametros } from './lib/validators.js';
 import { apagarCaso, exportarCasos, importarCasos, lerCasos, salvarCaso } from './lib/store.js';
 import { montarRelatorio } from './lib/relatorio.js';
 import { atualizarSelo, pedirPersistencia, registrarSyncPeriodico } from './lib/pwa.js';
-import { montarErros, montarResultado, montarSalvos } from './ui.js';
+import { montarCarregando, montarErros, montarResultado, montarSalvos } from './ui.js';
 import { montarExtra } from './extra-ui.js';
 
 const doc = document;
@@ -118,15 +118,23 @@ doc.querySelector('#botao-exportar')?.addEventListener('click', () => {
 doc.querySelector('#arquivo-importar')?.addEventListener('change', async (evento) => {
   const arquivo = /** @type {any} */ (evento.target).files?.[0];
   if (!arquivo) return;
-  const texto = await arquivo.text();
-  const importado = importarCasos(texto);
-  if (!importado.ok) {
-    avisar(importado.erro);
-    return;
+  salvosEl.setAttribute('aria-busy', 'true');
+  salvosEl.replaceChildren(montarCarregando(doc, 'Importando as semanas salvas e conferindo o arquivo antes de guardar...'));
+  try {
+    const texto = await arquivo.text();
+    const importado = importarCasos(texto);
+    if (!importado.ok) {
+      avisar(importado.erro);
+      return;
+    }
+    for (const caso of importado.casos) salvarCaso(window.localStorage, caso);
+    avisar(`${importado.casos.length} conferência(s) importada(s) para este aparelho.`);
+  } catch {
+    avisar('Não foi possível ler o arquivo escolhido. Confira se é o JSON exportado aqui e tente de novo.');
+  } finally {
+    salvosEl.removeAttribute('aria-busy');
+    renderizarSalvos();
   }
-  for (const caso of importado.casos) salvarCaso(window.localStorage, caso);
-  renderizarSalvos();
-  avisar(`${importado.casos.length} conferência(s) importada(s) para este aparelho.`);
 });
 
 const extraEl = doc.querySelector('#extra-conteúdo');

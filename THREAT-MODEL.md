@@ -34,3 +34,21 @@ Aplicação web estática (PWA) servida no GitHub Pages, sem backend, sem conta,
 ## Canario
 
 - **Canary token (A49) plantado em 31/12/2026:** https://xqq68lyy2fz99jvug8hgsxv5a.canarytokens.com/ - tripwire de detecção. Não acesse: o acesso dispara alerta ao mantenedor, por desenho.
+
+## Catálogo de ameaças aplicado (A57 a A64)
+
+Matriz conferida em 31/12/2026 contra a superfície real deste
+produto: jogo educativo de inspeção de quintais em PWA estática,
+sem backend, sem conta, sem coleta de dado de saúde e sem
+localização de quem joga.
+
+| Item | O que significa aqui | Controle existente ou motivo |
+|---|---|---|
+| A57 cobertura por catálogo | Ameaças do catálogo autoritativo cruzadas com as fontes de saúde pública que sustentam cada regra do jogo | Fatos com fonte e data em `src/lib/dados.js`, validade até 31/03/2027 e frescor que reprova vencido em `tests/frescor.test.js` |
+| A58 ASVS por risco | Jogo estático sem login e sem dado pessoal pede nível básico de verificação, com atenção ao texto que a pessoa salva e importa | CSP restritiva e frame-buster em `index.html` e `public/frame-buster.js`, DOM só com createElement e textContent em `src/ui.js`, importação validada em `src/lib/store.js` |
+| A59 LLM, agente e MCP | Não há modelo, agente nem ferramenta MCP: chuva, calor e focos entram por formulário e a partida é regra pura | Não aplicável por superfície inexistente: nenhum prompt é montado e `src/lib/extra.js` decide o placar de forma determinística e testada |
+| A60 KEV e inventário | Dependência vulnerável conhecida explorada não pode ficar no lockfile do jogo publicado | `package-lock.json` versionado, Dependabot em `.github/dependabot.yml`, auditoria de dependências e secret scan nos workflows de `.github/workflows/` |
+| A61 SLSA e proveniência | Release pública do jogo precisa de origem verificável para quem confia no placar e nas orientações | Workflow `.github/workflows/release.yml` gera SBOM SPDX e atestação de proveniência por tag, com verificação em `scripts/verificar-atestacao.sh` |
+| A62 superfícies | A única superfície é a PWA no navegador do celular ou do computador de quem inspeciona | Service worker só do shell em `public/sw.js` e manifesto em `public/manifest.webmanifest`; desktop empacotado, IoT, nuvem e Kubernetes não aplicáveis por inexistentes |
+| A63 humano | Golpe pode usar o tema dengue para pedir pagamento, visita falsa ou dado pessoal em nome de agente de endemias | O jogo nunca pede senha, CPF, cartão nem pagamento, alerta em `src/lib/regras.js` manda procurar atendimento de saúde em caso de sintoma e nenhum canal de contato é prometido |
+| A64 detecção e resposta exercitada | Incidente aqui é orientação vencida na temporada, projeção trocada ou página fora do ar na semana crítica | Plano em `docs/INCIDENT-RESPONSE.md`, semanas salvas exportáveis e importáveis em JSON por `src/lib/store.js`, uptime e frescor agendados nos workflows |

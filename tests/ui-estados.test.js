@@ -2,7 +2,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { avaliar } from '../src/lib/regras.js';
 import { EXEMPLO } from '../src/lib/dados.js';
-import { montarErros, montarResultado, montarSalvos } from '../src/ui.js';
+import { montarCarregando, montarErros, montarResultado, montarSalvos } from '../src/ui.js';
 import { montarRelatorio } from '../src/lib/relatorio.js';
 
 describe('ui do resultado', () => {
@@ -63,5 +63,20 @@ describe('ui do resultado', () => {
     expect(texto).toContain('31/03/2027');
     expect(montarRelatorio(EXEMPLO, null)).toBe('');
     expect(montarRelatorio(EXEMPLO, { ok: false })).toBe('');
+  });
+
+  it('estados carregando, vazio e erro com recuperação', () => {
+    const carregando = montarCarregando(document);
+    expect(carregando.getAttribute('role')).toBe('status');
+    expect(carregando.getAttribute('aria-busy')).toBe('true');
+    expect(carregando.querySelector('.carregando-esqueleto').getAttribute('aria-hidden')).toBe('true');
+    expect(carregando.querySelectorAll('.carregando-barra').length).toBe(3);
+    expect(carregando.textContent).toContain('Montando o mapa da semana');
+    const vazio = montarSalvos(document, []);
+    expect(vazio.textContent).toContain('Nenhuma conferência salva');
+    expect(vazio.textContent).toContain('toque no exemplo');
+    const erro = montarErros(document, ['Falta responder X']);
+    expect(erro.getAttribute('role')).toBe('alert');
+    expect(erro.querySelector('.erros-recuperacao').textContent).toContain('o placar e as semanas salvas continuam');
   });
 });
